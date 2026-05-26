@@ -1,0 +1,183 @@
+/* Melaaura Hero — cinematic blob-mask slideshow (ported from design bundle).
+   All styles scoped under .mela-hero so it can't bleed into the theme. */
+
+.mela-hero{
+  --m-ivory:#F4EFE7;
+  --m-paper:#FAF7F1;
+  --m-ink:#0E0E0C;
+  --m-char:#3A3A35;
+  --m-line:#D8D2C5;
+  --m-brass:#B28C3F;
+  position:relative;
+  width:100%;
+  height:100vh;
+  min-height:780px;
+  overflow:hidden;
+  background:#000;
+  color:#fff;
+  font-family:'Inter',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  line-height:1.55;
+  user-select:none;
+}
+.mela-hero *{box-sizing:border-box;margin:0;padding:0}
+.mela-hero a{color:inherit;text-decoration:none}
+.mela-hero button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+.mela-hero img{display:block;max-width:100%}
+
+.mela-hero.is-hovering:not(.is-on-card){cursor:none}
+
+/* Background slide stack — all in DOM, only the active one visible */
+.mela-hero__bg{
+  position:absolute; inset:0;
+  background-size:cover; background-position:center;
+  opacity:0; transition:opacity .6s ease;
+  z-index:1;
+}
+.mela-hero__bg.is-active{opacity:1}
+
+/* SVG blob mask layer */
+.mela-hero__svg{
+  position:absolute; inset:0; width:100%; height:100%;
+  pointer-events:none; z-index:2;
+}
+.mela-hero__outline{filter:drop-shadow(0 2px 8px rgba(0,0,0,.45));}
+.mela-hero__chev{transition:opacity .25s linear;}
+
+/* Veils */
+.mela-hero__veil{position:absolute; inset:0; pointer-events:none; z-index:3;}
+.mela-hero__veil--grad{background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.2) 22%, rgba(0,0,0,.35) 50%, rgba(0,0,0,.25) 72%, rgba(0,0,0,.78) 100%);}
+.mela-hero__veil--radial{background:radial-gradient(ellipse at center, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 60%);}
+.mela-hero__veil--side{background:linear-gradient(90deg, rgba(0,0,0,.40) 0%, rgba(0,0,0,0) 45%);}
+
+/* Foreground UI layer */
+.mela-hero__fg{position:relative; z-index:4; height:100%;}
+
+/* Corner brackets */
+.mela-hero__br{position:absolute; background:rgba(255,255,255,.55);}
+
+/* Rotated right-edge mark */
+.mela-hero__edge{
+  position:absolute; right:60px; top:50%;
+  transform:translateY(-50%) rotate(90deg);
+  transform-origin:right center;
+  color:#fff; font-size:11px; letter-spacing:.34em;
+  text-transform:uppercase; opacity:.65; white-space:nowrap; pointer-events:none;
+}
+
+/* Centre headline */
+.mela-hero__center{
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  pointer-events:none;
+}
+.mela-hero__h1{
+  color:#fff; text-align:center;
+  font-family:'Cormorant Garamond', serif; font-weight:300;
+  font-size:clamp(64px, 9vw, 168px);
+  line-height:1.0; letter-spacing:-0.02em;
+  max-width:94%; margin:0;
+  text-shadow:0 4px 32px rgba(0,0,0,.55), 0 1px 1px rgba(0,0,0,.4);
+}
+.mela-hero__word{
+  display:inline-block; overflow:hidden;
+  vertical-align:bottom;
+  padding:0 .04em .12em 0; margin-right:.22em;
+  line-height:.95; white-space:nowrap;
+}
+.mela-hero__word > span{
+  display:inline-block; white-space:nowrap; will-change:transform;
+  transform:translateY(100%);
+}
+
+/* Eyebrow + chapter */
+.mela-hero__eyebrow{
+  position:absolute; left:60px; top:120px;
+  display:flex; align-items:center; gap:18px; color:#fff; pointer-events:none;
+}
+.mela-hero__eyebrow-rule{height:1px; width:48px; background:var(--m-brass);}
+.mela-hero__eyebrow-text{
+  font-family:'Inter',sans-serif; font-weight:500; font-size:11px;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--m-brass);
+}
+
+/* Creator card (bottom right) */
+.mela-hero__card{
+  position:absolute; right:60px; bottom:120px;
+  display:flex; align-items:center; gap:18px;
+  color:#fff; padding:14px 18px 14px 14px;
+  border-radius:999px; border:1px solid rgba(255,255,255,.22);
+  background:rgba(0,0,0,.18);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  max-width:540px; z-index:4;
+  transition:background .35s; text-decoration:none; cursor:pointer;
+}
+.mela-hero__card:hover{background:rgba(0,0,0,.28);}
+.mela-hero__card-thumb{
+  width:64px; height:64px; border-radius:50%; overflow:hidden; flex:none;
+  background-size:cover; background-position:center;
+  transform:scale(1.6); transform-origin:center;
+  transition:transform .8s ease;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);
+}
+.mela-hero__card-body{display:flex; flex-direction:column; gap:2px; padding-right:8px;}
+.mela-hero__card-kicker{
+  font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--m-brass);
+}
+.mela-hero__card-title{
+  font-family:'Cormorant Garamond',serif; font-size:22px; line-height:1.15;
+  letter-spacing:-0.005em; font-weight:400; margin:0;
+}
+.mela-hero__card-name{font-weight:500; margin-right:6px;}
+.mela-hero__card-line > span{
+  display:inline-block; overflow:hidden; margin-right:6px; vertical-align:baseline;
+}
+.mela-hero__card-line > span > span{display:inline-block; opacity:0; transform:translateY(110%);}
+.mela-hero__card-arrow{
+  display:inline-block; vertical-align:middle; margin-left:8px; color:var(--m-brass);
+  opacity:0; transform:translateY(110%);
+}
+
+/* Slide ticker (bottom left) */
+.mela-hero__ticker{
+  position:absolute; left:60px; bottom:120px;
+  display:flex; align-items:center; gap:14px; color:#fff; z-index:4;
+}
+.mela-hero__tick{
+  display:flex; flex-direction:column; gap:8px; padding:0;
+  background:transparent; border:none; color:#fff; cursor:pointer;
+  opacity:.4; transition:opacity .35s;
+}
+.mela-hero__tick.is-active{opacity:1;}
+.mela-hero__tick-bar{
+  position:relative; width:50px; height:1px; background:rgba(255,255,255,.35);
+  overflow:hidden; display:block;
+}
+.mela-hero__tick-fill{
+  position:absolute; inset:0; background:#fff;
+  transform-origin:left; transform:scaleX(0);
+}
+.mela-hero__tick-num{font-size:10px; letter-spacing:.22em; text-transform:uppercase;}
+
+/* Bottom-centre bar */
+.mela-hero__foot{
+  position:absolute; left:0; right:0; bottom:42px;
+  display:flex; justify-content:center; color:#fff;
+  font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  opacity:.78; pointer-events:none;
+}
+
+/* Smaller screens — keep usable, the cinematic version assumes desktop */
+@media (max-width: 900px){
+  .mela-hero{min-height:640px; height:90vh;}
+  .mela-hero__eyebrow,
+  .mela-hero__ticker,
+  .mela-hero__card{left:24px; right:24px;}
+  .mela-hero__card{bottom:96px; max-width:none;}
+  .mela-hero__ticker{bottom:30px; top:auto;}
+  .mela-hero__edge,
+  .mela-hero__foot{display:none;}
+  .mela-hero__eyebrow{top:88px;}
+}
